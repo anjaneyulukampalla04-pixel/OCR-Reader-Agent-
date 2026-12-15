@@ -366,3 +366,11 @@ ADD_CUSTOM_TARGET(dist
     COMMAND git archive --format=tar --prefix=${CMAKE_PROJECT_NAME}-${PACKAGE_VERSION}/ HEAD | xz > ${CMAKE_BINARY_DIR}/${CMAKE_PROJECT_NAME}-${PACKAGE_VERSION}.tar.xz
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 )
+
+# Optional automated unit tests
+OPTION(BUILD_TESTING "Build automated unit tests for core modules" OFF)
+IF(BUILD_TESTING)
+    ENABLE_TESTING()
+    ADD_SUBDIRECTORY(tests)
+ENDIF()
+

@@ -1,6 +1,9 @@
 *~
 build
+build-*
 .vscode
+__pycache__/
+*.py[cod]
 
 # QtCreater CMake
 CMakeLists.txt.user
