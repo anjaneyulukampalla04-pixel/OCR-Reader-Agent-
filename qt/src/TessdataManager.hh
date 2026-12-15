@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * TessdataManager.hh
- * Copyright (C) 2013-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -26,25 +26,25 @@
 class QListWidget;
 
 class TessdataManager : public QDialog {
-	Q_OBJECT
+    Q_OBJECT
 public:
-	TessdataManager(QWidget* parent = 0);
-	bool setup();
+    TessdataManager(QWidget* parent = 0);
+    bool setup();
 
 private:
-	struct LangFile {
-		QString name;
-		QString url;
-	};
+    struct LangFile {
+        QString name;
+        QString url;
+    };
 
-	QListWidget* m_languageList;
-	QMap<QString, QList<LangFile >> m_languageFiles;
+    QListWidget* m_languageList;
+    QMap<QString, QList<LangFile >> m_languageFiles;
 
-	bool fetchLanguageList(QString& messages);
+    bool fetchLanguageList(QString& messages);
 
 private slots:
-	void applyChanges();
-	void refresh();
+    void applyChanges();
+    void refresh();
 };
 
 #endif // TESSDATAMANAGER_HH

@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * SubstitutionsManager.hh
- * Copyright (C) 2013-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -28,27 +28,27 @@ class OutputTextEdit;
 class QTableWidget;
 
 class SubstitutionsManager : public QDialog {
-	Q_OBJECT
+    Q_OBJECT
 public:
-	SubstitutionsManager(QWidget* parent = nullptr);
-	~SubstitutionsManager();
+    SubstitutionsManager(QWidget* parent = nullptr);
+    ~SubstitutionsManager();
 
 signals:
-	void applySubstitutions(const QMap<QString, QString>& substitutions);
+    void applySubstitutions(const QMap<QString, QString>& substitutions);
 
 private:
-	QAction* m_removeAction;
-	QString m_currentFile;
-	QTableWidget* m_tableWidget;
+    QAction* m_removeAction;
+    QString m_currentFile;
+    QTableWidget* m_tableWidget;
 
 private slots:
-	void addRow();
-	void emitApplySubstitutions();
-	bool clearList();
-	void onTableSelectionChanged(const QItemSelection& selected, const QItemSelection& deselected);
-	void openList();
-	void removeRows();
-	bool saveList();
+    void addRow();
+    void emitApplySubstitutions();
+    bool clearList();
+    void onTableSelectionChanged(const QItemSelection& selected, const QItemSelection& deselected);
+    void openList();
+    void removeRows();
+    bool saveList();
 };
 
 #endif // SUBSTITUTIONS_MANAGER_HH

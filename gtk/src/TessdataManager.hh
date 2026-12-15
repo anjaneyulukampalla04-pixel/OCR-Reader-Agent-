@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * TessdataManager.hh
- * Copyright (C) 2013-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -24,35 +24,35 @@
 
 class TessdataManager {
 public:
-	static void exec();
+    static void exec();
 
 private:
-	TessdataManager();
-	void run();
-	struct LangFile {
-		Glib::ustring name;
-		Glib::ustring url;
-	};
+    TessdataManager();
+    void run();
+    struct LangFile {
+        Glib::ustring name;
+        Glib::ustring url;
+    };
 
-	struct ViewColumns : public Gtk::TreeModel::ColumnRecord {
-		Gtk::TreeModelColumn<bool> selected;
-		Gtk::TreeModelColumn<Glib::ustring> label;
-		Gtk::TreeModelColumn<Glib::ustring> prefix;
-		ViewColumns() {
-			add(selected);
-			add(label);
-			add(prefix);
-		}
-	} m_viewCols;
+    struct ViewColumns : public Gtk::TreeModel::ColumnRecord {
+        Gtk::TreeModelColumn<bool> selected;
+        Gtk::TreeModelColumn<Glib::ustring> label;
+        Gtk::TreeModelColumn<Glib::ustring> prefix;
+        ViewColumns() {
+            add(selected);
+            add(label);
+            add(prefix);
+        }
+    } m_viewCols;
 
-	Ui::TessdataManager ui;
-	Glib::RefPtr<Gtk::ListStore> m_languageListStore;
-	std::map<Glib::ustring, std::vector<LangFile >> m_languageFiles;
-	Glib::RefPtr<Gio::DBus::Proxy> m_dbusProxy;
+    Ui::TessdataManager ui;
+    Glib::RefPtr<Gtk::ListStore> m_languageListStore;
+    std::map<Glib::ustring, std::vector<LangFile >> m_languageFiles;
+    Glib::RefPtr<Gio::DBus::Proxy> m_dbusProxy;
 
-	bool fetchLanguageList(Glib::ustring& messages);
-	void applyChanges();
-	void refresh();
+    bool fetchLanguageList(Glib::ustring& messages);
+    void applyChanges();
+    void refresh();
 };
 
 #endif // TESSDATAMANAGER_HH

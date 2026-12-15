@@ -30,7 +30,7 @@
 
 ## 📖 Overview & Project Philosophy
 
-**OCR Reader Agent** (built on the battle-tested `gImageReader` C++ engine, v3.4.3) is a full-featured optical character recognition (OCR) desktop application for **Linux** and **Windows**. It wraps the **Tesseract OCR** engine in native **Qt (Qt6 / Qt5)** and **GTK3** user interfaces, combining multi-source document acquisition, interactive bounding-box layout analysis, side-by-side proofreading, real-time Hunspell/Enchant spell-checking, and searchable PDF / OpenDocument (`.odt`) generation.
+**OCR Reader Agent** (built on the battle-tested `gImageReader` C++ engine, v3.4.5) is a full-featured optical character recognition (OCR) desktop application for **Linux** and **Windows**. It wraps the **Tesseract OCR** engine in native **Qt (Qt6 / Qt5)** and **GTK3** user interfaces, combining multi-source document acquisition, interactive bounding-box layout analysis, side-by-side proofreading, real-time Hunspell/Enchant spell-checking, and searchable PDF / OpenDocument (`.odt`) generation.
 
 ### 💡 Engineering Philosophy: Deepening One Unified Project
 
@@ -325,9 +325,9 @@ sudo apt install -y qt6-base-dev qt6-base-dev-tools libpoppler-qt6-dev \
   libquazip1-qt6-dev libqtspell-qt6-dev
 
 # Optional: For GTK3 interface
-sudo apt install -y libgtkmm-3.0-dev libgtksourceviewmm-3.0-dev \
+sudo apt install -y libgtkmm-3.0-dev libgtksourceview-4-dev \
   libgtkspellmm-3.0-dev libcairomm-1.0-dev libpangomm-1.4-dev \
-  libpoppler-glib-dev libjson-glib-dev libxml++2.6-dev libzip-dev \
+  libpoppler-glib-dev libjson-glib-dev libxml++-5.0-dev libzip-dev \
   libjpeg-dev libfontconfig1-dev python3-gi gir1.2-gtk-3.0
 ```
 </details>
@@ -345,8 +345,8 @@ sudo dnf install -y gcc-c++ cmake make pkgconf-pkg-config gettext intltool \
 sudo dnf install -y qt6-qtbase-devel poppler-qt6-devel quazip-qt6-devel qtspell-qt6-devel
 
 # Optional: For GTK3 interface
-sudo dnf install -y gtkmm30-devel gtksourceviewmm3-devel gtkspellmm30-devel \
-  cairomm-devel poppler-glib-devel json-glib-devel libxml++30-devel \
+sudo dnf install -y gtkmm30-devel gtksourceview4-devel gtkspellmm30-devel \
+  cairomm-devel poppler-glib-devel json-glib-devel libxml++50-devel \
   libzip-devel libjpeg-turbo-devel python3-gobject
 ```
 </details>
@@ -456,9 +456,9 @@ Configure [`packaging/gimagereader.spec.in`](packaging/gimagereader.spec.in) and
 ```bash
 cmake -B build-dist -DINTERFACE_TYPE=qt6
 cmake --build build-dist --target dist
-# Generates build-dist/gimagereader-3.4.3.tar.xz and build-dist/packaging/gimagereader.spec
+# Generates build-dist/gimagereader-3.4.5.tar.xz and build-dist/packaging/gimagereader.spec
 
-rpmbuild -ta build-dist/gimagereader-3.4.3.tar.xz
+rpmbuild -ta build-dist/gimagereader-3.4.5.tar.xz
 ```
 
 ### 4. Documentation Website Deployment (MkDocs)

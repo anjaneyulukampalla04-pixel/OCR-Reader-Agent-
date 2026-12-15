@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * CrashHandler.hh
- * Copyright (C) 2013-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -26,23 +26,23 @@
 #include <QProcess>
 
 class CrashHandler : public QDialog {
-	Q_OBJECT
+    Q_OBJECT
 
 public:
-	explicit CrashHandler(int pid, int tesseractCrash, const QString& savefile, QWidget* parent = 0);
+    explicit CrashHandler(int pid, int tesseractCrash, const QString& savefile, QWidget* parent = 0);
 
 private:
-	Ui::CrashHandler ui;
-	int m_pid;
-	QProcess m_gdbProcess;
-	QPushButton* m_refreshButton = nullptr;
+    Ui::CrashHandler ui;
+    int m_pid;
+    QProcess m_gdbProcess;
+    QPushButton* m_refreshButton = nullptr;
 
-	void closeEvent(QCloseEvent*) override;
+    void closeEvent(QCloseEvent*) override;
 
 private slots:
-	void appendGdbOutput();
-	void handleGdbFinished(int exitCode, QProcess::ExitStatus exitStatus);
-	void regenerateBacktrace();
+    void appendGdbOutput();
+    void handleGdbFinished(int exitCode, QProcess::ExitStatus exitStatus);
+    void regenerateBacktrace();
 };
 
 #endif // CRASHHANDLER_HH

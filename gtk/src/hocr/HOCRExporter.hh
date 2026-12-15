@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * HOCRExporter.hh
- * Copyright (C) 2013-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -26,12 +26,12 @@ class HOCRDocument;
 
 class HOCRExporter {
 public:
-	struct ExporterSettings {
-		virtual ~ExporterSettings() = default;
-	};
+    struct ExporterSettings {
+        virtual ~ExporterSettings() = default;
+    };
 
-	virtual ~HOCRExporter() = default;
-	virtual bool run(const HOCRDocument* hocrdocument, const std::string& outputname, const ExporterSettings* settings = nullptr) = 0;
+    virtual ~HOCRExporter() = default;
+    virtual bool run(const HOCRDocument* hocrdocument, const std::string& outputname, const ExporterSettings* settings = nullptr) = 0;
 };
 
 #endif // HOCREXPORTER_HH

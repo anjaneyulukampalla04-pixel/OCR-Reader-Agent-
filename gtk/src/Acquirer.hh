@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * Acquirer.hh
- * Copyright (C) 2013-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -29,43 +29,43 @@ class MainWindow;
 
 class Acquirer {
 public:
-	Acquirer(const Ui::MainWindow& _ui);
-	~Acquirer();
+    Acquirer(const Ui::MainWindow& _ui);
+    ~Acquirer();
 
-	sigc::signal<void, std::string> signal_scanPageAvailable() const {
-		return m_signal_scanPageAvailable;
-	}
+    sigc::signal<void, std::string> signal_scanPageAvailable() const {
+        return m_signal_scanPageAvailable;
+    }
 
 private:
-	class DevicesComboColumns : public Gtk::TreeModel::ColumnRecord {
-	public:
-		Gtk::TreeModelColumn<std::string> label;
-		Gtk::TreeModelColumn<std::string> name;
-		DevicesComboColumns() {
-			add(label);
-			add(name);
-		}
-	} m_devComboCols;
+    class DevicesComboColumns : public Gtk::TreeModel::ColumnRecord {
+    public:
+        Gtk::TreeModelColumn<std::string> label;
+        Gtk::TreeModelColumn<std::string> name;
+        DevicesComboColumns() {
+            add(label);
+            add(name);
+        }
+    } m_devComboCols;
 
-	const Ui::MainWindow& ui;
-	ClassData m_classdata;
+    const Ui::MainWindow& ui;
+    ClassData m_classdata;
 
-	Gtk::Button* m_cancelButton;
-	std::string m_outputPath;
-	sigc::signal<void, std::string> m_signal_scanPageAvailable;
-	Scanner* m_scanner = nullptr;
+    Gtk::Button* m_cancelButton;
+    std::string m_outputPath;
+    sigc::signal<void, std::string> m_signal_scanPageAvailable;
+    Scanner* m_scanner = nullptr;
 
-	void genOutputPath();
-	void cancelScan();
-	void doneDetectDevices(const std::vector<Scanner::Device>& devices);
-	void doneScan();
-	void scanInitFailed();
-	void scanFailed(const Glib::ustring& msg);
-	void selectOutputPath();
-	void setDeviceComboTooltip();
-	void setScanState(Scanner::State state);
-	void startDetectDevices();
-	void startScan();
+    void genOutputPath();
+    void cancelScan();
+    void doneDetectDevices(const std::vector<Scanner::Device>& devices);
+    void doneScan();
+    void scanInitFailed();
+    void scanFailed(const Glib::ustring& msg);
+    void selectOutputPath();
+    void setDeviceComboTooltip();
+    void setScanState(Scanner::State state);
+    void startDetectDevices();
+    void startScan();
 };
 
 #endif // ACQUIRER_HH

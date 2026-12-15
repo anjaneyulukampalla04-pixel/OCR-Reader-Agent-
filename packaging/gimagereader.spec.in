@@ -20,11 +20,11 @@ BuildRequires: tesseract-devel
 BuildRequires: cairomm-devel
 BuildRequires: libappstream-glib
 BuildRequires: libjpeg-turbo-devel
-BuildRequires: libxml++30-devel
+BuildRequires: libxml++50-devel
 BuildRequires: libuuid-devel
 BuildRequires: libzip-devel
 BuildRequires: gtkmm30-devel
-BuildRequires: gtksourceviewmm3-devel
+BuildRequires: gtksourceview3-devel
 BuildRequires: gtkspellmm30-devel
 BuildRequires: json-glib-devel
 BuildRequires: poppler-glib-devel

@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * RecognitionMenu.hh
- * Copyright (C) 2022-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -31,36 +31,36 @@
 class QActionGroup;
 
 class RecognitionMenu : public QMenu {
-	Q_OBJECT
+    Q_OBJECT
 public:
-	RecognitionMenu(QWidget* parent = nullptr);
+    RecognitionMenu(QWidget* parent = nullptr);
 
-	void rebuild();
-	const Config::Lang& getRecognitionLanguage() const { return m_curLang; }
-	tesseract::PageSegMode getPageSegmentationMode() const;
-	QString getCharacterWhitelist() const;
-	QString getCharacterBlacklist() const;
+    void rebuild();
+    const Config::Lang& getRecognitionLanguage() const { return m_curLang; }
+    tesseract::PageSegMode getPageSegmentationMode() const;
+    QString getCharacterWhitelist() const;
+    QString getCharacterBlacklist() const;
 
 signals:
-	void languageChanged(Config::Lang lang);
+    void languageChanged(Config::Lang lang);
 
 private slots:
-	void psmSelected(QAction* action);
-	void setLanguage(Config::Lang lang);
-	void setMultiLanguage();
+    void psmSelected(QAction* action);
+    void setLanguage(Config::Lang lang);
+    void setMultiLanguage();
 
 private:
-	Config::Lang m_curLang;
+    Config::Lang m_curLang;
 
-	QMenu* m_menuMultilanguage = nullptr;
-	QActionGroup* m_langMenuRadioGroup = nullptr;
-	QActionGroup* m_langMenuCheckGroup = nullptr;
-	QActionGroup* m_psmCheckGroup = nullptr;
-	QAction* m_multilingualAction = nullptr;
-	QDialog* m_charListDialog = nullptr;
-	Ui::CharacterListDialog m_charListDialogUi;
+    QMenu* m_menuMultilanguage = nullptr;
+    QActionGroup* m_langMenuRadioGroup = nullptr;
+    QActionGroup* m_langMenuCheckGroup = nullptr;
+    QActionGroup* m_psmCheckGroup = nullptr;
+    QAction* m_multilingualAction = nullptr;
+    QDialog* m_charListDialog = nullptr;
+    Ui::CharacterListDialog m_charListDialogUi;
 
-	bool eventFilter(QObject* obj, QEvent* ev) override;
+    bool eventFilter(QObject* obj, QEvent* ev) override;
 };
 
 #endif // RECOGNITIONMENU_HH

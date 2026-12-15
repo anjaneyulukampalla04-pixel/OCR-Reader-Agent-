@@ -47,7 +47,7 @@ XDG_DATA_DIRS=$PWD:$XDG_DATA_DIRS ./gimagereader-gtk
 
 ### 3. Follow Code Style Guidelines
 
-C++ source and header files (`common/`, `qt/`, `gtk/`) follow the formatting rules defined in [`astyle.options`](astyle.options) (Java brace style, 4-space tab indentation, padded operators and headers, type-aligned pointers/references).
+C++ source and header files (`common/`, `qt/`, `gtk/`) follow the formatting rules defined in [`astyle.options`](astyle.options) (Java brace style, 4-space indentation, padded headers, type-aligned pointers/references).
 
 Before committing C++ changes, run Artistic Style (`astyle`):
 

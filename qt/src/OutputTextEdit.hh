@@ -1,7 +1,7 @@
 /* -*- Mode: C++; indent-tabs-mode: t; c-basic-offset: 4; tab-width: 4 -*-  */
 /*
  * OutputTextEdit.hh
- * Copyright (C) 2013-2025 Sandro Mani <manisandro@gmail.com>
+ * Copyright Sandro Mani <manisandro@gmail.com>
  *
  * gImageReader is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -23,33 +23,33 @@
 #include <QPlainTextEdit>
 
 class OutputTextEdit : public QPlainTextEdit {
-	Q_OBJECT
+    Q_OBJECT
 public:
-	explicit OutputTextEdit(QWidget* parent = 0);
-	~OutputTextEdit();
+    explicit OutputTextEdit(QWidget* parent = 0);
+    ~OutputTextEdit();
 
-	QTextCursor regionBounds() const;
-	bool findReplace(bool backwards, bool replace, bool matchCase, const QString& searchstr, const QString& replacestr);
-	int replaceAll(const QString& searchstr, const QString& replacestr, bool matchCase);
-	void setFilename(const QString& filename) { m_filename = filename; }
-	const QString& filename() const { return m_filename; }
+    QTextCursor regionBounds() const;
+    bool findReplace(bool backwards, bool replace, bool matchCase, const QString& searchstr, const QString& replacestr);
+    int replaceAll(const QString& searchstr, const QString& replacestr, bool matchCase);
+    void setFilename(const QString& filename) { m_filename = filename; }
+    const QString& filename() const { return m_filename; }
 
 public slots:
-	void setDrawWhitespace(bool drawWhitespace);
+    void setDrawWhitespace(bool drawWhitespace);
 
 protected:
-	void paintEvent(QPaintEvent* e) override;
+    void paintEvent(QPaintEvent* e) override;
 
 private:
-	class WhitespaceHighlighter;
-	WhitespaceHighlighter* m_wsHighlighter = nullptr;
-	bool m_drawWhitespace = false;
-	QTextCursor m_regionCursor;
-	bool m_entireRegion;
-	QString m_filename;
+    class WhitespaceHighlighter;
+    WhitespaceHighlighter* m_wsHighlighter = nullptr;
+    bool m_drawWhitespace = false;
+    QTextCursor m_regionCursor;
+    bool m_entireRegion;
+    QString m_filename;
 
 private slots:
-	void saveRegionBounds();
+    void saveRegionBounds();
 };
 
 #endif // OUTPUTTEXTEDIT_HH

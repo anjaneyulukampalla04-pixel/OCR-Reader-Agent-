@@ -1,6 +1,9 @@
 name: CI Build
 on: [push]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: MinGW build
@@ -33,10 +36,8 @@ jobs:
           VERSION=${{ steps.version_number.outputs.version }}
           git config --global user.email "ci@github.com"
           git config --global user.name "Github CI"
-          git tag -d ci-latest || true
-          git push origin :ci-latest || true
-          git tag -m ci-latest ci-latest
-          git push --tags
+          git tag -f -m ci-latest ci-latest
+          git push origin refs/tags/ci-latest --force
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
